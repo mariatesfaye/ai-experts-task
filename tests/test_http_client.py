@@ -43,3 +43,12 @@ def test_api_request_refreshes_when_token_is_dict():
     resp = c.request("GET", "/me", api=True)
 
     assert resp["headers"].get("Authorization") == "Bearer fresh-token"
+
+
+def test_api_request_sets_auth_header_when_token_is_valid_dict():
+    c = Client()
+    c.oauth2_token = {"access_token": "ok", "expires_at": int(time.time()) + 3600}
+
+    resp = c.request("GET", "/me", api=True)
+
+    assert resp["headers"].get("Authorization") == "Bearer ok"
